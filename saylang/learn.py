@@ -1016,7 +1016,7 @@ def render_learn_workspace(
     extra = f"  │  {buf.status}" if buf.status else ""
     status_line = f" {syn_badge}{extra}"
 
-    footer_txt = " ^T Tests  ^R Run  ^H Hint  ^B Brief  ^L Map  ^E Reset  ^X Exit "
+    footer_txt = " ^T Tests  ^R Run  ^G Hint  ^B Brief  ^L Map  ^E Reset  ^X Exit "
     footer_bar = f"{_DIM}{footer_txt[:cols]}{_RESET}"
 
     if cols >= 92:
@@ -1412,14 +1412,14 @@ def run_learn(
                         buf._clamp_col()
                         continue
                     if m_row == rows_e:
-                        footer_txt = " ^T Tests  ^R Run  ^H Hint  ^B Brief  ^L Map  ^E Reset  ^X Exit "
+                        footer_txt = " ^T Tests  ^R Run  ^G Hint  ^B Brief  ^L Map  ^E Reset  ^X Exit "
                         mapped = _footer_shortcut_hit(
                             footer_txt[:cols_e],
                             m_col,
                             [
                                 ("^T Tests", "\x14"),
                                 ("^R Run", "\x12"),
-                                ("^H Hint", "\x08"),
+                                ("^G Hint", "\x07"),
                                 ("^B Brief", "\x02"),
                                 ("^L Map", "\x0c"),
                                 ("^E Reset", "\x05"),
@@ -1501,7 +1501,7 @@ def run_learn(
                     )
                     continue
 
-                if key == "\x08":  # Ctrl+H -> Hint / Solution
+                if key == "\x07":  # Ctrl+G -> Hint / Solution
                     if hint_idx < len(lesson.hints):
                         hint_idx += 1
                         buf.status = f"Hint {hint_idx}/{len(lesson.hints)} shown"
@@ -1564,7 +1564,7 @@ def run_learn(
                     buf.move_end()
                 elif key == "DELETE":
                     buf.delete()
-                elif key == "\x7f":
+                elif key in ("\x7f", "\x08"):
                     buf.backspace()
                 elif key in ("\r", "\n"):
                     buf.insert_newline()

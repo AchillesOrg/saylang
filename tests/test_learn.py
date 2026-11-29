@@ -268,6 +268,12 @@ class TestLearnAndCliTuiPrimitives(unittest.TestCase):
                 _, plain_click = drain_until_plain("Ln 3, Col 5")
                 self.assertIn("Ln 3, Col 5", plain_click)
 
+                # Windows-style Backspace (\x08) must delete char rather than opening Hint
+                os.write(master_fd, b"xyz\x08")
+                _, plain_bs = drain_until_plain("say xyhero")
+                self.assertIn("say xyhero", plain_bs)
+                self.assertNotIn("Hint 1/", plain_bs)
+
                 # Clean exit with Ctrl+X
                 os.write(master_fd, b"\x18")
                 rc, tail = wait_exit()
